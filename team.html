@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Technical Team</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Segoe UI',sans-serif;background:#0d1117;color:#c9d1d9;overflow-x:hidden;}
+
+    /* Header with logo */
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:30px 40px;flex-wrap:wrap;
+    }
+    header h1{font-size:2rem;color:#58a6ff;margin-bottom:5px;}
+    header p{font-size:1rem;}
+    .typing::after{content:"|";animation:blink 0.7s infinite;}
+    @keyframes blink{50%{opacity:0;}}
+
+    .logo{
+      width:70px;height:70px;border-radius:50%;
+      overflow:hidden;cursor:pointer;box-shadow:0 0 15px rgba(88,166,255,0.7);
+      transition:transform 0.5s ease;
+    }
+    .logo:hover{transform:rotate(360deg) scale(1.2);}
+    .logo img{width:100%;height:100%;object-fit:cover;}
+
+    /* Team Section */
+    .team{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:20px;
+      padding:40px;
+    }
+    .card{
+      background:#161b22;
+      border-radius:16px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.5);
+      transition:transform .3s,box-shadow .3s;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:20px;gap:20px;
+    }
+    .card:hover{transform:scale(1.03);box-shadow:0 8px 25px rgba(88,166,255,.6);}
+    .info{flex:1;}
+    .info h2{color:#58a6ff;margin-bottom:10px;}
+    .skills{margin-top:15px;}
+    .skill{margin-bottom:10px;}
+    .bar{height:10px;background:#21262d;border-radius:5px;overflow:hidden;}
+    .fill{height:10px;background:#58a6ff;width:0;transition:width 1.5s ease;}
+    button{background:#58a6ff;border:none;padding:10px 15px;margin:5px;
+      border-radius:8px;cursor:pointer;transition:.3s;}
+    button:hover{background:#1f6feb;}
+
+    /* Circle photos */
+    .photo-box{
+      flex-shrink:0;width:120px;height:120px;border-radius:50%;
+      overflow:hidden;opacity:0;transform:scale(0.8);
+      transition:all .4s ease;box-shadow:0 0 15px rgba(88,166,255,0.6);
+    }
+    .card:hover .photo-box{opacity:1;transform:scale(1);}
+    .photo-box img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+
+    /* Modal */
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;
+      opacity:0;pointer-events:none;transition:opacity .4s;}
+    .modal.active{opacity:1;pointer-events:auto;}
+    .modal-content{background:#161b22;padding:30px;border-radius:16px;max-width:400px;
+      text-align:center;transform:scale(0.7);transition:transform .4s;}
+    .modal.active .modal-content{transform:scale(1);}
+
+    /* Creative Contact Form */
+    form{padding:40px;margin:40px auto;max-width:500px;
+      background:linear-gradient(135deg,#161b22,#1f2937);border-radius:16px;
+      box-shadow:0 4px 20px rgba(88,166,255,0.4);}
+    form h2{color:#58a6ff;margin-bottom:15px;}
+    form input,form textarea{width:100%;padding:12px;margin:10px 0;
+      border:none;border-radius:8px;background:#0d1117;color:#fff;}
+    form input:focus,form textarea:focus{outline:2px solid #58a6ff;}
+    .send-btn{position:relative;}
+    .spinner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      border:3px solid #fff;border-top:3px solid transparent;border-radius:50%;
+      width:16px;height:16px;animation:spin 1s linear infinite;display:none;}
+    @keyframes spin{100%{transform:translate(-50%,-50%) rotate(360deg);}}
+
+    /* Floating particles */
+    .bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden;}
+    .bubble{position:absolute;border-radius:50%;background:rgba(88,166,255,0.2);animation:float 15s infinite;}
+    @keyframes float{0%{transform:translateY(100vh) scale(0.5);}100%{transform:translateY(-10vh) scale(1);}}
+
+    /* Dancing Contact Button */
+    .contact-floating{
+      position:fixed;right:20px;bottom:20px;
+      background:#58a6ff;color:#fff;padding:15px 20px;
+      border-radius:50px;font-weight:bold;cursor:pointer;
+      animation:bounce 2s infinite;box-shadow:0 0 15px rgba(88,166,255,0.7);
+    }
+    @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+    .numbers-box{
+      position:fixed;right:20px;bottom:70px;
+      background:#161b22;padding:15px;border-radius:12px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.5);display:none;
+    }
+    .numbers-box p{margin:5px 0;}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <header>
+    <div>
+      <h1>Meet Our Technical Team - Tech Trackers</h1>
+      <p class="typing">Innovating with Tech - Trackers, Creativity & Collaboration</p>
+    </div>
+    <div class="logo">
+      <img src="5.jpg" alt="Team Logo">
+    </div>
+  </header>
+
+  <section class="team">
+    <div class="card">
+      <div class="info">
+        <h2>Ansh Mishra</h2>
+        <p>Frontend & UI/UX Specialist</p>
+        <div class="skills">
+          <div class="skill"><small>HTML/CSS</small><div class="bar"><div class="fill" data-fill="95%"></div></div></div>
+          <div class="skill"><small>JavaScript</small><div class="bar"><div class="fill" data-fill="90%"></div></div></div>
+        </div>
+        <button onclick="openModal('Ansh Mishra - Frontend Developer')">View</button>
+        <button onclick="showEmail('kavirajansh265@gmail.com')">Email</button>
+      </div>
+      <div class="photo-box"><img src="2.jpg" alt="Ansh Mishra"></div>
+    </div>
+
+    <div class="card">
+      <div class="info">
+        <h2>Ashutosh Kushwaha</h2>
+        <p>Backend & Cloud Engineer</p>
+        <div class="skills">
+          <div class="skill"><small>Node.js</small><div class="bar"><div class="fill" data-fill="85%"></div></div></div>
+          <div class="skill"><small>Cloud</small><div class="bar"><div class="fill" data-fill="80%"></div></div></div>
+        </div>
+        <button onclick="openModal('Ashutosh Kushwaha - Backend Engineer')">View</button>
+        <button onclick="showEmail('ashutosh9807851025@gmail.com')">Email</button>
+      </div>
+      <div class="photo-box"><img src="3.jpg" alt="Ashutosh Kushwaha"></div>
+    </div>
+
+    <div class="card">
+      <div class="info">
+        <h2>Ajit Kumar</h2>
+        <p>AI & Data Science Expert</p>
+        <div class="skills">
+          <div class="skill"><small>Python</small><div class="bar"><div class="fill" data-fill="88%"></div></div></div>
+          <div class="skill"><small>ML/AI</small><div class="bar"><div class="fill" data-fill="92%"></div></div></div>
+        </div>
+        <button onclick="openModal('Ajit Kumar - AI Expert')">View</button>
+        <button onclick="showEmail('ajit@exajit45@gmail.com')">Email</button>
+      </div>
+      <div class="photo-box"><img src="4.jpg" alt="Ajit Kumar"></div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section>
+    <form onsubmit="sendMessage(event)">
+      <h2>Contact Us</h2>
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Message" required></textarea>
+      <button type="submit" class="send-btn">Send <div class="spinner"></div></button>
+    </form>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h3 id="modal-text"></h3>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Floating Contact -->
+  <div class="contact-floating" onclick="toggleNumbers()">📞 Contact</div>
+  <div class="numbers-box" id="numbers">
+    <p>Ansh: 9305658069</p>
+    <p>Ajit: 8400632073</p>
+    <p>Ashutosh: 7985824228</p>
+  </div>
+
+  <script>
+    // Animate skill bars
+    window.addEventListener('scroll',()=>{
+      document.querySelectorAll('.fill').forEach(bar=>{
+        const rect=bar.getBoundingClientRect();
+        if(rect.top < window.innerHeight){
+          bar.style.width=bar.dataset.fill;
+        }
+      });
+    });
+
+    // Modal
+    function openModal(text){
+      document.getElementById('modal').classList.add('active');
+      document.getElementById('modal-text').innerText=text;
+    }
+    function closeModal(){
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    // Show Email
+    function showEmail(email){
+      document.getElementById('modal').classList.add('active');
+      document.getElementById('modal-text').innerText="Email: "+email;
+    }
+
+    // Contact Form Simulation with prompt
+    function sendMessage(e){
+      e.preventDefault();
+      let btn=document.querySelector('.send-btn');
+      let spinner=btn.querySelector('.spinner');
+      spinner.style.display='block';
+      const name=document.getElementById('name').value;
+      const msg=document.getElementById('message').value;
+      setTimeout(()=>{
+        spinner.style.display='none';
+        alert(`Thank You ${name}! 🎉\nYour message: "${msg}" has been received.`);
+        e.target.reset();
+      },2000);
+    }
+
+    // Floating Contact Numbers
+    function toggleNumbers(){
+      const box=document.getElementById('numbers');
+      box.style.display=(box.style.display==='block')?'none':'block';
+    }
+
+    // Background particles
+    const bg=document.querySelector('.bg');
+    for(let i=0;i<20;i++){
+      let b=document.createElement('div');
+      b.classList.add('bubble');
+      let size=Math.random()*20+10;
+      b.style.width=size+'px';b.style.height=size+'px';
+      b.style.left=Math.random()*100+'%';
+      b.style.animationDuration=(10+Math.random()*10)+'s';
+      bg.appendChild(b);
+    }
+  </script>
+</body>
+</html>
